@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { ghosttyTheme } from "./ghostty.ts";
+import { orcaTerminalTheme, orcaTheme } from "./orca.ts";
 import { t3codeTheme } from "./t3code.ts";
 import { variant } from "./test-palette.ts";
 import { vscodeTheme } from "./vscode.ts";
@@ -36,5 +37,15 @@ for (const { name, file } of variants) {
     const expected = committed(`ghostty/${name}`);
     const header = expected.slice(0, expected.indexOf("\n"));
     assert.equal(ghosttyTheme(variant(name), header), expected);
+  });
+
+  test(`orcaTheme agrees with the committed Orca app theme for ${name}`, () => {
+    const expected: unknown = JSON.parse(committed(`orca/themes/madoe-${file}.json`));
+    assert.deepEqual(plain(orcaTheme(variant(name))), expected);
+  });
+
+  test(`orcaTerminalTheme agrees with the committed Orca terminal palette for ${name}`, () => {
+    const expected: unknown = JSON.parse(committed(`orca/terminal/madoe-${file}.json`));
+    assert.deepEqual(plain(orcaTerminalTheme(variant(name))), expected);
   });
 }

@@ -473,6 +473,24 @@ const semanticSources: Record<string, string> = {
   "comment.documentation": "commentDoc",
 };
 
+/** Export the TextMate rules of one variant. `tokens` gives a rule, by its name, another syntax token. */
+export function vscodeTokenColors(
+  theme: Theme,
+  tokens: ReadonlyMap<string, string> = new Map(),
+): VSCodeTheme["tokenColors"] {
+  return textMateRules.map(({ name, token, scope }) => {
+    const style = resolveHighlight(theme, tokens.get(name) ?? token);
+    const fontStyle = [
+      style.italic && "italic",
+      style.bold && "bold",
+      style.underline && "underline",
+    ]
+      .filter(Boolean)
+      .join(" ");
+    return { name, scope: [...scope], settings: { foreground: style.foreground, fontStyle } };
+  });
+}
+
 /** Export one neutral palette variant as a VS Code color theme. */
 export function vscodeTheme(theme: Theme): VSCodeTheme {
   const color = (reference: string): string => resolve(theme, reference);
@@ -495,17 +513,7 @@ export function vscodeTheme(theme: Theme): VSCodeTheme {
     type: theme.appearance,
     semanticHighlighting: true,
     colors,
-    tokenColors: textMateRules.map(({ name, token, scope }) => {
-      const style = highlight(token);
-      const fontStyle = [
-        style.italic && "italic",
-        style.bold && "bold",
-        style.underline && "underline",
-      ]
-        .filter(Boolean)
-        .join(" ");
-      return { name, scope: [...scope], settings: { foreground: style.foreground, fontStyle } };
-    }),
+    tokenColors: vscodeTokenColors(theme),
     semanticTokenColors: Object.fromEntries(
       Object.entries(semanticSources).map(([selector, token]) => [selector, highlight(token)]),
     ),

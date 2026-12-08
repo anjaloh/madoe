@@ -2,6 +2,8 @@
   "$schema": "./node_modules/oxfmt/configuration_schema.json",
   "ignorePatterns": [
     "ghostty/",
+    "orca/terminal/",
+    "orca/themes/",
     "t3code/",
     "vscode/themes/",
     "vscode/CHANGELOG.md",

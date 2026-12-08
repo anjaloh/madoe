@@ -2,6 +2,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { ghosttyTheme } from "./scripts/ghostty.ts";
+import { orcaTerminalTheme, orcaTheme } from "./scripts/orca.ts";
 import type { Theme } from "./scripts/theme.ts";
 import { t3codeTheme } from "./scripts/t3code.ts";
 import { manifestVersions, sameVersion } from "./scripts/version.ts";
@@ -32,6 +33,8 @@ for (const theme of palette.variants) {
   files.set(`ghostty/${theme.name}`, ghosttyTheme(theme, `# ${notice}`));
   const variant = theme.appearance === "dark" ? "night" : "day";
   files.set(`vscode/themes/madoe-${variant}-color-theme.json`, json(vscodeTheme(theme)));
+  files.set(`orca/themes/madoe-${variant}.json`, json(orcaTheme(theme)));
+  files.set(`orca/terminal/madoe-${variant}.json`, json(orcaTerminalTheme(theme)));
 }
 const appearance = (name: Theme["appearance"]): Theme => {
   const theme = palette.variants.find((candidate) => candidate.appearance === name);
@@ -44,6 +47,7 @@ for (const name of ["LICENSE", "NOTICE"]) {
   const text = await readFile(join(root, name), "utf8");
   files.set(`vscode/${name}`, text);
   files.set(`zed/${name}`, text);
+  files.set(`orca/${name}`, text);
 }
 files.set("vscode/README.md", await readFile(join(root, "README.md"), "utf8"));
 files.set("vscode/CHANGELOG.md", await readFile(join(root, "CHANGELOG.md"), "utf8"));

@@ -1,7 +1,7 @@
 # Madoe
 
-Pronounced **MAD-oh**. A personal Night/Day color theme, ported to four
-places from one JSON source: **Zed**, **Ghostty**, **VS Code**, and **T3 Code**.
+Pronounced **MAD-oh**. A personal Night/Day color theme, ported to five
+places from one JSON source: **Zed**, **Ghostty**, **VS Code**, **T3 Code**, and **Orca**.
 
 Local-only for now: not pushed to a remote yet, built and installed by
 hand. `palette.json` captures colors already adapted by the project author
@@ -20,6 +20,7 @@ trademark, sponsorship, or endorsement of any credited project is implied.
 | `scripts/zed.ts`                 | Maps `palette.json`'s named `colors`/`syntax` tokens onto Zed's own dotted UI/scope keys. Used only by `build.ts`.                                                                                              |
 | `scripts/vscode.ts`              | Maps `palette.json`'s named `colors`/`syntax` tokens onto the VS Code color-theme JSON schema. Used only by `build.ts`.                                                                                         |
 | `scripts/t3code.ts`              | Maps `palette.json`'s named `colors` tokens onto the 61 T3 Code color roles, and writes one theme file with both variants. Used only by `build.ts`.                                                             |
+| `scripts/orca.ts`                | Maps `palette.json`'s named `colors`/`syntax` tokens onto the Orca app theme tokens and the Orca terminal palette keys. Used only by `build.ts`.                                                                |
 | `scripts/ghostty.ts`             | Writes the Ghostty theme fragment for one variant. Used only by `build.ts`.                                                                                                                                     |
 | `scripts/theme.ts`               | Shared `Theme` type. Resolves color and syntax tokens, and stops the build when a token is not in `palette.json`.                                                                                               |
 | `scripts/version.ts`             | Reads the version of each manifest. The build stops when the versions are different.                                                                                                                            |
@@ -28,14 +29,16 @@ trademark, sponsorship, or endorsement of any credited project is implied.
 | `zed/`                           | Zed extension: `extension.toml` (hand-written) + generated `themes/madoe.json` + generated `LICENSE`/`NOTICE`.                                                                                                  |
 | `ghostty/`                       | Generated Ghostty theme fragments, `Madoe Night` and `Madoe Day`.                                                                                                                                               |
 | `t3code/`                        | Generated T3 Code theme file, `madoe.json`, with `Madoe Night` as the base and `Madoe Day` as the `light` variant.                                                                                              |
+| `orca/`                          | Orca plugin. `orca-plugin.json` is hand-written; `themes/madoe-{night,day}.json`, `terminal/madoe-{night,day}.json`, and `LICENSE`/`NOTICE` are generated; `images/` has the rendered cover and icon.           |
+| `art/`                           | Hand-written SVG sources of the Orca plugin cover and icon. See [Orca plugin images](#orca-plugin-images).                                                                                                      |
 | `vscode/`                        | VS Code extension. `package.json`/`.vscodeignore` are hand-written; `themes/*-color-theme.json` plus copies of `LICENSE`/`NOTICE`/`README.md`/`CHANGELOG.md` are generated.                                     |
-| `LICENSE`, `NOTICE`              | Project docs; `build.ts` copies both, verbatim, into `vscode/` and `zed/` so they ship inside each packaged extension.                                                                                          |
+| `LICENSE`, `NOTICE`              | Project docs; `build.ts` copies both, verbatim, into `vscode/`, `zed/`, and `orca/` so they ship inside each packaged extension.                                                                                |
 | `CHANGELOG.md`, this `README.md` | Project docs; `build.ts` copies both into `vscode/`.                                                                                                                                                            |
 
 ### Generated files are committed on purpose
 
 `zed/themes/madoe.json`, `ghostty/Madoe Night`, `ghostty/Madoe Day`, `t3code/madoe.json`, and the
-generated files under `vscode/` and `zed/` (see table above) are checked
+generated files under `vscode/`, `zed/`, and `orca/` (see table above) are checked
 into git, not gitignored — so this repo is directly usable (copy a file,
 install a `.vsix`) without anyone having to run the build first.
 `build.ts` is how they get regenerated after a `palette.json` edit;
@@ -78,9 +81,9 @@ Oxfmt does not format the generated files. Their format comes from `build.ts`.
 The build stops with an error in these conditions:
 
 - A mapping in `scripts/` refers to a color or syntax token that is not in `palette.json`.
-- `package.json`, `vscode/package.json`, and `zed/extension.toml` have different versions.
+- `package.json`, `vscode/package.json`, `orca/orca-plugin.json`, and `zed/extension.toml` have different versions.
 
-To release a new version, change the version in all three manifests.
+To release a new version, change the version in all four manifests.
 
 ### Continuous integration
 
@@ -100,10 +103,24 @@ npm run check        # same as: node build.ts --check (read-only, no writes)
 ```
 
 `build.ts` rewrites `zed/themes/madoe.json`, both `ghostty/Madoe *` files,
-`vscode/themes/madoe-{night,day}-color-theme.json`, `t3code/madoe.json`, and copies
+`vscode/themes/madoe-{night,day}-color-theme.json`, `t3code/madoe.json`, the four
+theme files in `orca/themes/` and `orca/terminal/`, and copies
 `LICENSE`/`NOTICE`/`README.md`/`CHANGELOG.md` into `vscode/` and (license
-and notice) into `zed/`. Run `npm run build` after any `palette.json`
+and notice) into `zed/` and `orca/`. Run `npm run build` after any `palette.json`
 change, then commit the regenerated files alongside it.
+
+### Orca plugin images
+
+`orca/images/cover.png` is the picture on the plugin card and on the plugin page in Orca. `orca/images/icon.png` is the small tile adjacent to the plugin name. `build.ts` does not write them, and `npm run check` does not check them. Their sources are `art/orca-cover.svg` and `art/orca-icon.svg`, which contain the colors of both variants as text.
+
+After a `palette.json` change, update the colors in the two SVG files. Then render the pictures with Chrome:
+
+```sh
+google-chrome --headless=new --hide-scrollbars --force-device-scale-factor=1 --window-size=1600,1000 --screenshot=orca/images/cover.png "file://$PWD/art/orca-cover.svg"
+google-chrome --headless=new --hide-scrollbars --force-device-scale-factor=1 --window-size=512,512 --screenshot=orca/images/icon.png "file://$PWD/art/orca-icon.svg"
+```
+
+The text uses the Ubuntu Sans and Ubuntu Sans Mono fonts. With other fonts, the pictures are different.
 
 ## Package the VS Code extension
 
@@ -208,9 +225,33 @@ When the T3 Code appearance is System, Madoe shows Night in dark mode and Day in
 
 As an alternative, import `t3code/madoe.json` in **Settings → Appearance → Create theme**. An imported theme does not update when the file changes. It also has the same ID, `madoe`, so it hides the published theme. Do not use the two methods together.
 
+## Install — Orca
+
+Orca takes the `orca/` folder as a plugin. The plugin has two app themes and two terminal palettes, each with the names `Madoe Night` and `Madoe Day`. It contains no code, so Orca asks for no approval.
+
+Do these steps on the computer that runs the Orca app:
+
+1. Open **Settings → Plugins** and click **Turn on plugins**.
+
+2. Install the folder:
+
+   ```sh
+   orca plugin install /path/to/madoe/orca
+   ```
+
+   Orca copies the folder. After a `palette.json` change, run `npm run build` and install the folder again.
+
+3. Open **Settings → Appearance**. Select **Madoe Night** as the dark theme and **Madoe Day** as the light theme.
+
+4. Select the two Madoe palettes as the dark and the light terminal theme.
+
+As an alternative to step 2, click **Development folders…** in **Settings → Plugins** and add the `orca/` folder. Orca then uses the folder in place, and updates the themes when `npm run build` changes the files. Do not use the two methods together: the development folder hides the installed copy.
+
+To check the plugin without the Orca app, run `orca plugin validate orca`.
+
 ## Platform differences
 
-The four platforms don't share a rendering model, so `build.ts` adapts
+The five platforms don't share a rendering model, so `build.ts` adapts
 the same colors rather than copy-pasting values:
 
 - **Zed** wants its own nested `style`/`players`/`syntax` object with
@@ -226,6 +267,17 @@ the same colors rather than copy-pasting values:
   UI/scope names; `scripts/vscode.ts` maps `palette.json`'s named
   `colors`/`syntax` tokens onto that shape.
 - **T3 Code** has 61 fixed UI color roles and no syntax or ANSI roles. `scripts/t3code.ts` maps a `palette.json` color token to each role. One file holds both variants: Night in `colors`, Day in `variants.light`. Madoe has no token for the active search match, so that role uses the stronger highlight color. In Madoe Day, the send button does not change color on hover, because `linkTextHover` and `textAccent` are the same.
+
+- **Orca** takes a plugin folder. `orca/orca-plugin.json` names two app themes and two terminal palettes. `scripts/orca.ts` sets 24 Orca theme tokens, and Orca derives the other tokens from them. The code colors are the VS Code TextMate rules. Orca gives no error when a color fails its contrast checks: it does not paint that color. Thus the port is different from the palette in these places:
+  - Muted text has the color that Orca derives (`#a2a2a2` in Night, `#646464` in Day). `textMuted` is 4.4:1 on the Night canvas, and Orca needs 4.5:1. The editor line numbers also have this color.
+  - Comments have the `commentDoc` color. The `comment` color is below 3:1 on the editor in both variants.
+  - Ignored files keep the Orca color. `ignored` is below 3:1 on the sidebar in both variants.
+  - The focus ring has the cursor color, not `borderFocused`, because Orca paints the editor cursor with the focus ring color.
+  - Hover fills have the `ghostElementHover` color, because Orca paints the active editor line with the hover color.
+  - The active tab keeps the color that Orca derives. In Night, `tabActiveBackground` is almost the same as the tab bar color, and an Orca tab has no other mark.
+  - The terminal selection is solid, as in the Ghostty port. Orca accepts only six-digit colors in a terminal palette.
+
+  `scripts/orca.test.ts` applies the Orca contrast checks to both variants, so a `palette.json` change that Orca would not paint fails `npm test`.
 
 ## Where the colors come from
 

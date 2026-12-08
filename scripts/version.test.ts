@@ -22,12 +22,15 @@ test("manifestVersions reads the version of each manifest", async () => {
   try {
     await mkdir(join(root, "vscode"));
     await mkdir(join(root, "zed"));
+    await mkdir(join(root, "orca"));
     await writeFile(join(root, "package.json"), '{ "version": "1.0.0" }');
     await writeFile(join(root, "vscode/package.json"), '{ "version": "2.0.0" }');
     await writeFile(join(root, "zed/extension.toml"), 'id = "madoe"\nversion = "3.0.0"\n');
+    await writeFile(join(root, "orca/orca-plugin.json"), '{ "version": "4.0.0" }');
     assert.deepEqual(await manifestVersions(root), {
       "package.json": "1.0.0",
       "vscode/package.json": "2.0.0",
+      "orca/orca-plugin.json": "4.0.0",
       "zed/extension.toml": "3.0.0",
     });
   } finally {

@@ -25,6 +25,7 @@ export async function manifestVersions(root: string): Promise<Record<string, str
   return {
     "package.json": await json("package.json"),
     "vscode/package.json": await json("vscode/package.json"),
+    "orca/orca-plugin.json": await json("orca/orca-plugin.json"),
     "zed/extension.toml": tomlVersion(
       await readFile(
         join(root, "zed/extension.toml"),

@@ -1,0 +1,46 @@
+{
+  "manifestVersion": 2,
+  "id": "madoe",
+  "name": "Madoe",
+  "version": "0.1.0",
+  "description": "Madoe (MAD-oh): restrained Night and Day app themes and terminal palettes.",
+  "author": {
+    "name": "anjaloh"
+  },
+  "license": "Apache-2.0",
+  "icon": "images/icon.png",
+  "cover": {
+    "path": "images/cover.png",
+    "alt": "The Orca app with Madoe Night on the left of a diagonal line and Madoe Day on the right: workspaces, a code editor, a terminal, and source control."
+  },
+  "engines": {
+    "orca": ">=1.4.246"
+  },
+  "execution": "data",
+  "contributes": {
+    "themes": [
+      {
+        "id": "madoe-night",
+        "title": "Madoe Night",
+        "path": "themes/madoe-night.json"
+      },
+      {
+        "id": "madoe-day",
+        "title": "Madoe Day",
+        "path": "themes/madoe-day.json"
+      }
+    ],
+    "terminalThemes": [
+      {
+        "id": "madoe-night",
+        "title": "Madoe Night",
+        "path": "terminal/madoe-night.json"
+      },
+      {
+        "id": "madoe-day",
+        "title": "Madoe Day",
+        "path": "terminal/madoe-day.json"
+      }
+    ]
+  }
+}
