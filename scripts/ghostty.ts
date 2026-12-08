@@ -1,6 +1,6 @@
 import { color, type Theme } from "./theme.ts";
 
-const ansi = ["Black", "Red", "Green", "Yellow", "Blue", "Magenta", "Cyan", "White"];
+export const ansi = ["Black", "Red", "Green", "Yellow", "Blue", "Magenta", "Cyan", "White"];
 
 /** Export one neutral palette variant as a Ghostty theme fragment. */
 export function ghosttyTheme(theme: Theme, header: string): string {

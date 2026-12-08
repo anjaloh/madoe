@@ -31,3 +31,6 @@ only.
   `palette.json`, or when the manifest versions are different.
 - T3 Code theme (`t3code/madoe.json`, `scripts/t3code.ts`): one file with
   Madoe Night and Madoe Day, for the T3 Code web and desktop apps.
+- Orca plugin (`orca/`, `scripts/orca.ts`): app themes and terminal
+  palettes for Madoe Night and Madoe Day. The tests apply the Orca
+  contrast checks to both variants.
