@@ -33,4 +33,5 @@ only.
   Madoe Night and Madoe Day, for the T3 Code web and desktop apps.
 - Orca plugin (`orca/`, `scripts/orca.ts`): app themes and terminal
   palettes for Madoe Night and Madoe Day. The tests apply the Orca
-  contrast checks to both variants.
+  contrast checks to both variants. The plugin has a cover and an icon
+  (`orca/images/`, sources in `art/`).

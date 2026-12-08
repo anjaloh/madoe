@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="1000" viewBox="0 0 1600 1000">
+  <!-- Cover of the Madoe plugin for Orca: one app scene, Night on the left of the diagonal and Day on the right.
+       The colors are the values of orca/themes/*.json and orca/terminal/*.json, plus the colors that Orca derives.
+       To render it, see "Orca plugin images" in README.md. -->
+  <style>
+    .night{--bg:#0e0e0e;--fg:#e1e1e1;--muted:#a2a2a2;--primary:#7aa2f7;--onprimary:#0e0e0e;--secondary:#1c1c1c;--accent:#242424;--border:#242424;--sidebar:#111111;--tabbar:#111111;--tabactive:#2e2e2e;--rowactive:#262626;--termbg:#0a0a0a;--termfg:#c8c8c8;--kw:#bb9af7;--ty:#0db9d7;--st:#9ece6a;--nu:#ff9e64;--co:#5a638c;--pu:#89ddff;--id:#c8c8c8;--added:#9ece6a;--modified:#6183bb;--deleted:#f7768e;--renamed:#7dcfff;--green:#9ece6a;--blue:#7aa2f7;--yellow:#e0af68;--dim:#5a5a5a;}
+    .day{--bg:#f6f6f6;--fg:#262626;--muted:#646464;--primary:#2f64d2;--onprimary:#f6f6f6;--secondary:#e4e4e4;--accent:#dedede;--border:#dedede;--sidebar:#eaeaea;--tabbar:#eaeaea;--tabactive:#d6d6d6;--rowactive:#dadada;--termbg:#f5f5f5;--termfg:#262626;--kw:#7d4bc6;--ty:#0f87a2;--st:#378e23;--nu:#c3691e;--co:#808080;--pu:#5580a8;--id:#444444;--added:#378e23;--modified:#3a5fa0;--deleted:#cd3048;--renamed:#0082aa;--green:#378e23;--blue:#2f64d2;--yellow:#a27612;--dim:#626262;}
+    .bg{fill:var(--bg)}.fg{fill:var(--fg)}.muted{fill:var(--muted)}.primary{fill:var(--primary)}.onprimary{fill:var(--onprimary)}.secondary{fill:var(--secondary)}.accent{fill:var(--accent)}.border{fill:var(--border)}.sidebar{fill:var(--sidebar)}.tabbar{fill:var(--tabbar)}.tabactive{fill:var(--tabactive)}.rowactive{fill:var(--rowactive)}.termbg{fill:var(--termbg)}.termfg{fill:var(--termfg)}.kw{fill:var(--kw)}.ty{fill:var(--ty)}.st{fill:var(--st)}.nu{fill:var(--nu)}.co{fill:var(--co)}.pu{fill:var(--pu)}.id{fill:var(--id)}.added{fill:var(--added)}.modified{fill:var(--modified)}.deleted{fill:var(--deleted)}.renamed{fill:var(--renamed)}.green{fill:var(--green)}.blue{fill:var(--blue)}.yellow{fill:var(--yellow)}.dim{fill:var(--dim)}
+    .ui{font-family:'Ubuntu Sans','Ubuntu','DejaVu Sans',sans-serif}
+    .code,.num{font-family:'Ubuntu Sans Mono','Ubuntu Mono','DejaVu Sans Mono',monospace;font-size:28px}
+    .term{font-family:'Ubuntu Sans Mono','Ubuntu Mono','DejaVu Sans Mono',monospace;font-size:25px}
+    .label{font-family:'Ubuntu Sans','Ubuntu','DejaVu Sans',sans-serif;font-size:18px;font-weight:600;letter-spacing:1.6px}
+    .line{fill:none;stroke:var(--border);stroke-width:2}
+  </style>
+  <defs>
+    <clipPath id="left"><polygon points="0,0 960,0 700,1000 0,1000"/></clipPath>
+    <clipPath id="right"><polygon points="960,0 1600,0 1600,1000 700,1000"/></clipPath>
+    <clipPath id="card"><rect x="316" y="16" width="880" height="968" rx="18"/></clipPath>
+    <g id="scene">
+      <rect class="sidebar" width="1600" height="1000"/>
+
+      <!-- Left workspace sidebar. On a plugin card, the Installed badge of Orca covers the top left corner. -->
+      <text class="muted label" x="30" y="74">WORKSPACES</text>
+      <rect class="secondary" x="14" y="100" width="272" height="60" rx="10"/>
+      <rect class="line" x="14" y="100" width="272" height="60" rx="10"/>
+      <text class="muted ui" x="34" y="138" font-size="22">Search</text>
+      <rect class="rowactive" x="14" y="184" width="272" height="80" rx="12"/>
+      <circle class="green" cx="40" cy="213" r="6"/>
+      <text class="fg ui" x="60" y="221" font-size="25" font-weight="500">orca-theme</text>
+      <text class="muted ui" x="60" y="249" font-size="19">add-orca-platform</text>
+      <circle class="blue" cx="40" cy="305" r="6"/>
+      <text class="fg ui" x="60" y="313" font-size="25" font-weight="500">night-palette</text>
+      <text class="muted ui" x="60" y="341" font-size="19">main</text>
+      <circle class="yellow" cx="40" cy="397" r="6"/>
+      <text class="fg ui" x="60" y="405" font-size="25" font-weight="500">day-contrast</text>
+      <text class="muted ui" x="60" y="433" font-size="19">fix-muted-text</text>
+      <circle class="dim" cx="40" cy="489" r="6"/>
+      <text class="fg ui" x="60" y="497" font-size="25" font-weight="500">ghostty-port</text>
+      <text class="muted ui" x="60" y="525" font-size="19">main</text>
+      <circle class="dim" cx="40" cy="581" r="6"/>
+      <text class="fg ui" x="60" y="589" font-size="25" font-weight="500">zed-port</text>
+      <text class="muted ui" x="60" y="617" font-size="19">main</text>
+
+      <!-- Workspace card: tabs, editor, terminal -->
+      <g clip-path="url(#card)">
+        <rect class="bg" x="316" y="16" width="880" height="968"/>
+        <rect class="tabbar" x="316" y="16" width="880" height="70"/>
+        <rect class="tabactive" x="330" y="28" width="158" height="46" rx="10"/>
+        <text class="fg ui" x="352" y="59" font-size="23">orca.ts</text>
+        <text class="muted ui" x="514" y="59" font-size="23">palette.json</text>
+        <text class="muted ui" x="690" y="59" font-size="23">README.md</text>
+        <path class="line" d="M316 86H1196"/>
+      <text class="muted num" x="384" y="146" text-anchor="end">1</text>
+      <text class="code" x="412" y="146" xml:space="preserve"><tspan class="co" font-style="italic">// Madoe: one palette, Night and Day</tspan></text>
+      <text class="muted num" x="384" y="196" text-anchor="end">2</text>
+      <text class="code" x="412" y="196" xml:space="preserve"><tspan class="kw">type </tspan><tspan class="ty">Variant </tspan><tspan class="pu">= </tspan><tspan class="st">"night" </tspan><tspan class="pu">| </tspan><tspan class="st">"day"</tspan><tspan class="pu">;</tspan></text>
+      <text class="muted num" x="384" y="246" text-anchor="end">3</text>
+      <text class="muted num" x="384" y="296" text-anchor="end">4</text>
+      <text class="code" x="412" y="296" xml:space="preserve"><tspan class="kw">export function </tspan><tspan class="id">theme</tspan><tspan class="pu">(</tspan><tspan class="id">variant</tspan><tspan class="pu">: </tspan><tspan class="ty">Variant</tspan><tspan class="pu">) {</tspan></text>
+      <text class="muted num" x="384" y="346" text-anchor="end">5</text>
+      <text class="code" x="412" y="346" xml:space="preserve"><tspan class="kw">  const </tspan><tspan class="id">palette </tspan><tspan class="pu">= </tspan><tspan class="id">load</tspan><tspan class="pu">(</tspan><tspan class="st">"palette.json"</tspan><tspan class="pu">);</tspan></text>
+      <text class="muted num" x="384" y="396" text-anchor="end">6</text>
+      <text class="code" x="412" y="396" xml:space="preserve"><tspan class="kw">  return </tspan><tspan class="pu">{</tspan></text>
+      <text class="muted num" x="384" y="446" text-anchor="end">7</text>
+      <text class="code" x="412" y="446" xml:space="preserve"><tspan class="id">    name</tspan><tspan class="pu">: </tspan><tspan class="st">`Madoe </tspan><tspan class="pu">${</tspan><tspan class="id">variant</tspan><tspan class="pu">}</tspan><tspan class="st">`</tspan><tspan class="pu">,</tspan></text>
+      <rect class="accent" x="317" y="462" width="878" height="50"/>
+      <text class="muted num" x="384" y="496" text-anchor="end">8</text>
+      <text class="code" x="412" y="496" xml:space="preserve"><tspan class="id">    contrast</tspan><tspan class="pu">: </tspan><tspan class="nu">4.5</tspan><tspan class="pu">,</tspan></text>
+      <text class="muted num" x="384" y="546" text-anchor="end">9</text>
+      <text class="code" x="412" y="546" xml:space="preserve"><tspan class="id">    tokens</tspan><tspan class="pu">: </tspan><tspan class="id">palette</tspan><tspan class="pu">[</tspan><tspan class="id">variant</tspan><tspan class="pu">],</tspan></text>
+      <text class="muted num" x="384" y="596" text-anchor="end">10</text>
+      <text class="code" x="412" y="596" xml:space="preserve"><tspan class="pu">  };</tspan></text>
+      <text class="muted num" x="384" y="646" text-anchor="end">11</text>
+      <text class="code" x="412" y="646" xml:space="preserve"><tspan class="pu">}</tspan></text>
+        <rect class="termbg" x="316" y="712" width="880" height="272"/>
+        <path class="line" d="M316 712H1196"/>
+        <text class="term" x="344" y="768" xml:space="preserve"><tspan class="blue">❯ </tspan><tspan class="termfg">npm test</tspan></text>
+        <text class="term" x="344" y="814" xml:space="preserve"><tspan class="green">✔ </tspan><tspan class="termfg">Orca paints each color of Madoe Night</tspan></text>
+        <text class="term" x="344" y="860" xml:space="preserve"><tspan class="green">✔ </tspan><tspan class="termfg">Orca paints each color of Madoe Day</tspan></text>
+        <text class="term" x="344" y="906" xml:space="preserve"><tspan class="dim">tests 46  </tspan><tspan class="green">pass 46  </tspan><tspan class="dim">fail 0</tspan></text>
+        <text class="term" x="344" y="952" xml:space="preserve"><tspan class="blue">❯ </tspan></text>
+        <rect class="termfg" x="376" y="930" width="14" height="28"/>
+      </g>
+      <rect class="line" x="316" y="16" width="880" height="968" rx="18"/>
+
+      <!-- Right sidebar: source control -->
+      <text class="muted label" x="1240" y="74">SOURCE CONTROL</text>
+      <rect class="secondary" x="1228" y="100" width="344" height="60" rx="10"/>
+      <rect class="line" x="1228" y="100" width="344" height="60" rx="10"/>
+      <text class="muted ui" x="1248" y="138" font-size="22">Add Orca as a platform</text>
+      <rect class="primary" x="1228" y="176" width="344" height="56" rx="10"/>
+      <text class="onprimary ui" x="1400" y="212" font-size="23" font-weight="600" text-anchor="middle">Commit</text>
+      <text class="muted label" x="1240" y="312">CHANGES</text>
+      <text class="added ui" x="1240" y="372" font-size="24">orca-plugin.json</text>
+      <text class="added code" x="1560" y="372" font-size="22" text-anchor="end">A</text>
+      <text class="added ui" x="1240" y="424" font-size="24">madoe-night.json</text>
+      <text class="added code" x="1560" y="424" font-size="22" text-anchor="end">A</text>
+      <text class="added ui" x="1240" y="476" font-size="24">madoe-day.json</text>
+      <text class="added code" x="1560" y="476" font-size="22" text-anchor="end">A</text>
+      <text class="modified ui" x="1240" y="528" font-size="24">palette.json</text>
+      <text class="modified code" x="1560" y="528" font-size="22" text-anchor="end">M</text>
+      <text class="modified ui" x="1240" y="580" font-size="24">README.md</text>
+      <text class="modified code" x="1560" y="580" font-size="22" text-anchor="end">M</text>
+      <text class="renamed ui" x="1240" y="632" font-size="24">themes.ts</text>
+      <text class="renamed code" x="1560" y="632" font-size="22" text-anchor="end">R</text>
+      <text class="deleted ui" x="1240" y="684" font-size="24">draft.json</text>
+      <text class="deleted code" x="1560" y="684" font-size="22" text-anchor="end">D</text>
+    </g>
+  </defs>
+  <use xlink:href="#scene" href="#scene" class="night" clip-path="url(#left)"/>
+  <use xlink:href="#scene" href="#scene" class="day" clip-path="url(#right)"/>
+</svg>

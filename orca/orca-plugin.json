@@ -8,6 +8,11 @@
     "name": "anjaloh"
   },
   "license": "Apache-2.0",
+  "icon": "images/icon.png",
+  "cover": {
+    "path": "images/cover.png",
+    "alt": "The Orca app with Madoe Night on the left of a diagonal line and Madoe Day on the right: workspaces, a code editor, a terminal, and source control."
+  },
   "engines": {
     "orca": ">=1.4.246"
   },

@@ -29,7 +29,8 @@ trademark, sponsorship, or endorsement of any credited project is implied.
 | `zed/`                           | Zed extension: `extension.toml` (hand-written) + generated `themes/madoe.json` + generated `LICENSE`/`NOTICE`.                                                                                                  |
 | `ghostty/`                       | Generated Ghostty theme fragments, `Madoe Night` and `Madoe Day`.                                                                                                                                               |
 | `t3code/`                        | Generated T3 Code theme file, `madoe.json`, with `Madoe Night` as the base and `Madoe Day` as the `light` variant.                                                                                              |
-| `orca/`                          | Orca plugin. `orca-plugin.json` is hand-written; `themes/madoe-{night,day}.json`, `terminal/madoe-{night,day}.json`, and `LICENSE`/`NOTICE` are generated.                                                      |
+| `orca/`                          | Orca plugin. `orca-plugin.json` is hand-written; `themes/madoe-{night,day}.json`, `terminal/madoe-{night,day}.json`, and `LICENSE`/`NOTICE` are generated; `images/` has the rendered cover and icon.           |
+| `art/`                           | Hand-written SVG sources of the Orca plugin cover and icon. See [Orca plugin images](#orca-plugin-images).                                                                                                      |
 | `vscode/`                        | VS Code extension. `package.json`/`.vscodeignore` are hand-written; `themes/*-color-theme.json` plus copies of `LICENSE`/`NOTICE`/`README.md`/`CHANGELOG.md` are generated.                                     |
 | `LICENSE`, `NOTICE`              | Project docs; `build.ts` copies both, verbatim, into `vscode/`, `zed/`, and `orca/` so they ship inside each packaged extension.                                                                                |
 | `CHANGELOG.md`, this `README.md` | Project docs; `build.ts` copies both into `vscode/`.                                                                                                                                                            |
@@ -107,6 +108,19 @@ theme files in `orca/themes/` and `orca/terminal/`, and copies
 `LICENSE`/`NOTICE`/`README.md`/`CHANGELOG.md` into `vscode/` and (license
 and notice) into `zed/` and `orca/`. Run `npm run build` after any `palette.json`
 change, then commit the regenerated files alongside it.
+
+### Orca plugin images
+
+`orca/images/cover.png` is the picture on the plugin card and on the plugin page in Orca. `orca/images/icon.png` is the small tile adjacent to the plugin name. `build.ts` does not write them, and `npm run check` does not check them. Their sources are `art/orca-cover.svg` and `art/orca-icon.svg`, which contain the colors of both variants as text.
+
+After a `palette.json` change, update the colors in the two SVG files. Then render the pictures with Chrome:
+
+```sh
+google-chrome --headless=new --hide-scrollbars --force-device-scale-factor=1 --window-size=1600,1000 --screenshot=orca/images/cover.png "file://$PWD/art/orca-cover.svg"
+google-chrome --headless=new --hide-scrollbars --force-device-scale-factor=1 --window-size=512,512 --screenshot=orca/images/icon.png "file://$PWD/art/orca-icon.svg"
+```
+
+The text uses the Ubuntu Sans and Ubuntu Sans Mono fonts. With other fonts, the pictures are different.
 
 ## Package the VS Code extension
 
